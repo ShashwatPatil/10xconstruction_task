@@ -1,0 +1,15 @@
+trajectory_planner_node:
+  ros__parameters:
+    smoothing_algorithm: "bspline"
+    velocity_profile: "trapezoidal"
+    smoothing_factor: 0.01
+    spline_degree: 3
+    num_path_points: 10
+    max_velocity: 0.5
+
+robot_controller_node:
+  ros__parameters:
+    controller_type: "pure_pursuit" 
+    lookahead_distance: 1.0
+    max_linear_velocity: 0.8
+    max_angular_velocity: 1.0

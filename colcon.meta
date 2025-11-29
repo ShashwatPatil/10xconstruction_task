@@ -1,0 +1,29 @@
+{
+    "names": {
+        "tb3_interfaces": {
+            "cmake-args": [
+                "-DCMAKE_BUILD_TYPE=Release"
+            ]
+        },
+        "trajectory_planner": {
+            "cmake-args": [
+                "-DCMAKE_BUILD_TYPE=Release"
+            ]
+        },
+        "robot_controller": {
+            "cmake-args": [
+                "-DCMAKE_BUILD_TYPE=Release"
+            ]
+        },
+        "tb3_simulation": {
+            "cmake-args": [
+                "-DCMAKE_BUILD_TYPE=Release"
+            ]
+        },
+        "tb3_testing": {
+            "cmake-args": [
+                "-DCMAKE_BUILD_TYPE=Release"
+            ]
+        }
+    }
+}

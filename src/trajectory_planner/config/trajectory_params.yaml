@@ -1,0 +1,24 @@
+# Trajectory Planner Configuration
+trajectory_planner_node:
+  ros__parameters:
+    # Path smoothing parameters
+    smoothing_method: "bspline"  # Options: bspline, bezier, cubic_spline, moving_average
+    num_path_points: 100
+    smoothing_factor: 0.0  # 0.0 = interpolation, > 0.0 = smoothing
+    spline_degree: 3
+    
+    # Trajectory generation parameters
+    velocity_profile: "trapezoidal"  # Options: constant, trapezoidal, smooth
+    trajectory_dt: 0.1  # seconds
+    total_time: 20.0  # seconds
+    
+    # Velocity constraints (m/s and rad/s)
+    max_linear_vel: 0.5
+    max_angular_vel: 1.0
+    max_linear_accel: 0.5
+    max_angular_accel: 1.0
+    min_linear_vel: 0.05
+    
+    # Visualization parameters
+    publish_markers: true
+    frame_id: "map"

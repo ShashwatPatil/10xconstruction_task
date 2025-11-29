@@ -1,0 +1,32 @@
+# Robot Controller Configuration
+robot_controller_node:
+  ros__parameters:
+    # Controller selection
+    controller_type: "pure_pursuit"  # Options: pure_pursuit, stanley
+    control_frequency: 10.0  # Hz
+    
+    # Pure Pursuit parameters
+    pp_lookahead_distance: 0.5  # meters
+    pp_min_lookahead: 0.02
+    pp_max_lookahead: 1.0
+    pp_lookahead_ratio: 0.1  # lookahead = velocity * ratio
+    
+    # Stanley controller parameters
+    stanley_k_e: 0.5  # Cross-track error gain
+    stanley_k_v: 10.0  # Velocity-dependent gain
+    stanley_k_soft: 1.0  # Softening constant
+    
+    # Robot parameters (TurtleBot3 Burger)
+    wheel_base: 0.16  # meters
+    max_linear_vel: 0.5  # m/s
+    max_angular_vel: 1.0  # rad/s
+    position_tolerance: 0.1  # meters
+    yaw_tolerance: 0.1  # radians
+    
+    # Topic names
+    cmd_vel_topic: "/cmd_vel"
+    odom_topic: "/odom"
+    trajectory_topic: "/trajectory"
+    path_topic: "/smoothed_path"
+    robot_frame: "base_link"
+    global_frame: "map"

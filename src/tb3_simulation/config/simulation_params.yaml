@@ -1,0 +1,7 @@
+# Simple configuration for testing
+tb3_simulation_node:
+  ros__parameters:
+    # Waypoint publishing
+    waypoint_file: ""  # Will use default waypoints if empty
+    publish_rate: 1.0  # Hz
+    frame_id: "odom"

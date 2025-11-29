@@ -1,0 +1,15 @@
+trajectory_planner_node:
+  ros__parameters:
+    smoothing_algorithm: "cubic_spline"
+    velocity_profile: "smooth" 
+    smoothing_factor: 0.9
+    spline_degree: 5
+    num_path_points: 300
+    max_velocity: 0.3
+
+robot_controller_node:
+  ros__parameters:
+    controller_type: "stanley"
+    lookahead_distance: 0.3
+    max_linear_velocity: 0.3
+    max_angular_velocity: 0.8
