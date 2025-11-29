@@ -25,9 +25,15 @@ from trajectory_planner.trajectory_generator import (
 # Import custom interfaces (will be available after building)
 try:
     from tb3_interfaces.msg import SmoothedPath, Trajectory, WaypointList
+    CUSTOM_INTERFACES_AVAILABLE = True
 except ImportError as e:
     print(f"Warning: Could not import custom interfaces: {e}")
     print("Please build the tb3_interfaces package first")
+    CUSTOM_INTERFACES_AVAILABLE = False
+    # Create dummy classes to avoid errors
+    class SmoothedPath: pass
+    class Trajectory: pass
+    class WaypointList: pass
 
 
 class TrajectoryPlannerNode(Node):
@@ -145,18 +151,28 @@ class TrajectoryPlannerNode(Node):
             MarkerArray, 'spline_vis', self.qos_profile
         )
 
-        self.smoothed_path_custom_pub = self.create_publisher(
-            SmoothedPath, 'smoothed_path_custom', self.qos_profile
-        )
-        self.trajectory_pub = self.create_publisher(
-            Trajectory, 'trajectory', self.qos_profile
-        )
+        # Only create custom publishers if interfaces are available
+        if CUSTOM_INTERFACES_AVAILABLE:
+            self.smoothed_path_custom_pub = self.create_publisher(
+                SmoothedPath, 'smoothed_path_custom', self.qos_profile
+            )
+            self.trajectory_pub = self.create_publisher(
+                Trajectory, 'trajectory', self.qos_profile
+            )
+        else:
+            self.smoothed_path_custom_pub = None
+            self.trajectory_pub = None
 
     def _init_subscribers(self):
         """Initialize ROS2 subscribers."""
-        self.waypoint_list_sub = self.create_subscription(
-            WaypointList, 'waypoints', self.waypoint_list_callback, self.qos_profile
-        )
+        # Only create custom subscribers if interfaces are available
+        if CUSTOM_INTERFACES_AVAILABLE:
+            self.waypoint_list_sub = self.create_subscription(
+                WaypointList, 'waypoints', self.waypoint_list_callback, self.qos_profile
+            )
+        else:
+            self.waypoint_list_sub = None
+            self.get_logger().warning("Custom interfaces not available. Use standard ROS2 messages or build tb3_interfaces package.")
     
     def waypoint_list_callback(self, msg):
         """Handle waypoint list message."""

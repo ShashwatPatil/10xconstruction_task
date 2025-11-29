@@ -1,0 +1,9 @@
+TRAJECTORY TRACKING METRICS
+==============================
+mean_cross_track_error: 0.0434
+max_cross_track_error: 0.1629
+std_cross_track_error: 0.0349
+path_completion_ratio: 1.0001
+total_distance_traveled: 6.6937
+average_speed: 0.2833
+trajectory_points: 695.0000

@@ -110,32 +110,21 @@ class WaypointPublisher(Node):
         
         self.waypoints_pub.publish(waypoint_msg)
         
-        # self.get_logger().info(f"📍 Published COMPLETE waypoint list with {len(waypoint_list)} points")
-        # self.get_logger().info("   This will generate ONE spline through ALL points!")
-        # waypoint_coords = [(w.x, w.y) for w in waypoint_list]
-        # self.get_logger().info(f"   Waypoints: {waypoint_coords}")
     
     def odom_callback(self, msg):
         """Update robot position from odometry."""
-        was_none = self.robot_position is None
         self.robot_position = (
             msg.pose.pose.position.x,
             msg.pose.pose.position.y
         )
-        
-        # Log when robot position is first received, but don't publish here
-        # Publishing is handled by check_and_publish_once() timer method
-        if was_none:
-            self.get_logger().info(f"🤖 Got robot position: {self.robot_position}")
-            self.get_logger().info("Timer will publish waypoints once")
+
     
     def check_and_publish_once(self):
         """Publish complete waypoint list once when robot position is available, then stop."""
         if not self.waypoints_published and self.robot_position is not None:
             self.publish_complete_waypoint_list()
             self.waypoints_published = True
-            self.timer.cancel()  # Stop the timer after successful publish
-            self.get_logger().info("🎯 Waypoint publishing complete - timer stopped")
+            self.timer.cancel()
 
 
 def main(args=None):

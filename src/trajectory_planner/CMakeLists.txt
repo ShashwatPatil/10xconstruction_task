@@ -26,11 +26,24 @@ install(PROGRAMS
   RENAME trajectory_planner_node
 )
 
+install(PROGRAMS
+  trajectory_planner/accuracy_plotter.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME accuracy_plotter
+)
+
 # Install config files
 install(DIRECTORY
   config/
   DESTINATION share/${PROJECT_NAME}/config
   FILES_MATCHING PATTERN "*.yaml"
+)
+
+# Install launch files
+install(DIRECTORY
+  launch/
+  DESTINATION share/${PROJECT_NAME}/launch
+  FILES_MATCHING PATTERN "*.launch.py"
 )
 
 if(BUILD_TESTING)

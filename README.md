@@ -1,6 +1,10 @@
 # Path Smoothing and Trajectory Control in 2D Space
 
-A comprehensive ROS2-based implementation for path smoothing and trajectory tracking control for differential drive robots, featuring multiple algorithms and real-time parameter tuning capabilities.
+A comprehensive ROS2-based implementation for path smoothing and trajectory tracking control for differential drive robots, featuring multiple algorithms, real-time parameter tuning capabilities, and trajectory accuracy analysis.
+
+## Submission Video
+
+**[Watch Trajectory Control Submission Video](https://drive.google.com/file/d/1_NgsyaO4VQ4PKFHQEmPZaASDrxVm-knK/view?usp=sharing)**
 
 ## Features
 
@@ -8,17 +12,22 @@ A comprehensive ROS2-based implementation for path smoothing and trajectory trac
 - **B-spline Interpolation**: Smooth curves with adjustable control points and degrees
 - **Bezier Curve Fitting**: Polynomial curve fitting for natural path generation  
 - **Cubic Spline Interpolation**: Continuous second-derivative smoothing
-- **Moving Average Smoothing**: Simple but effective local smoothing
 
 ### Trajectory Generation
 - **Trapezoidal Velocity Profile**: Smooth acceleration/deceleration phases
 - **Constant Velocity Profile**: Uniform motion along path
 - **Smooth Velocity Profile**: Sinusoidal acceleration curves
 
-
 ### Tracking Controllers
 - **Pure Pursuit Controller**: Geometric path following with adaptive lookahead
 - **Stanley Controller**: Heading error-based lateral control
+
+### Accuracy Analysis and Visualization
+- **Real-time Trajectory Plotting**: Compare waypoints, generated paths, and actual robot trajectory
+- **Cross-track Error Analysis**: Monitor tracking accuracy over time with statistical metrics
+- **Velocity Profile Monitoring**: Analyze actual vs planned velocity profiles
+- **Comprehensive Metrics**: RMS error, mean error, path completion ratio, and more
+- **Automatic Plot Saving**: Generate publication-ready analysis plots and metrics
 
 ### Visualization and Monitoring
 - Real-time RViz visualization of original waypoints, smoothed paths, and trajectories
@@ -41,9 +50,12 @@ src/
 │   ├── trajectory_planner/
 │   │   ├── path_smoother.py
 │   │   ├── trajectory_generator.py
-│   │   └── trajectory_planner_node.py
-│   └── config/
-│       └── trajectory_params.yaml
+│   │   ├── trajectory_planner_node.py
+│   │   └── accuracy_plotter.py
+│   ├── config/
+│   │   └── trajectory_params.yaml
+│   └── launch/
+│       └── accuracy_plotter.launch.py
 ├── robot_controller/        # Trajectory tracking controllers
 │   ├── robot_controller/
 │   │   ├── pure_pursuit.py
@@ -217,7 +229,7 @@ The system employs a modular, service-oriented architecture with clear separatio
 - **Stanley**: Superior handling of heading errors, better for sharp corners
 
 
-> Note: Due to time constraints I was not able to deploy the obstacle avoidance (bonus part) but would most likely use some simple controller over the base pure-persuit that will press E-stop on obstacle detection, other way to implement this is to make a full stack planner like DWB or TEB but they are already well implemented in nav-stack. 
+> Note: Due to time constraints I was not able to deploy the obstacle avoidance (bonus part) but would most likely use some simple controller over the base pure-persuit that will do obstacle avoidance, other way to implement this is to make a full stack planner like DWB or TEB but they are already well implemented in nav-stack. 
 
 ### Performance Optimizations
 - Efficient scipy-based mathematical computations
@@ -300,7 +312,48 @@ class ObstacleAwareController:
 - Conservative safety margins with robot footprint expansion
 - Predictive obstacle motion modeling for dynamic environments
 - Fail-safe stop behavior when no safe paths exist
-  
 
+## Trajectory Accuracy Analysis System
 
-> Declaration: I have used AI tools to speedup the code writing part but and documenting part, but architecture planning and implementation approach are my own
+### Comprehensive Performance Metrics
+The accuracy plotter provides detailed analysis of trajectory tracking performance:
+
+- **Cross-track Error Analysis**: Real-time monitoring of perpendicular distance from planned path
+- **RMS Error Calculation**: Root mean square error for emphasizing larger deviations
+- **Path Completion Metrics**: Percentage of planned trajectory successfully completed
+- **Velocity Profile Analysis**: Comparison between planned and actual velocity profiles
+- **Statistical Distribution**: Histogram analysis of error patterns
+
+### Usage Modes
+
+#### Standalone Analysis (Quick Testing)
+```bash
+# Generate sample data and create analysis plots
+python3 simple_accuracy_plotter.py
+```
+
+#### Real-time ROS2 Integration
+```bash
+# Launch trajectory control system
+ros2 launch tb3_simulation accuracy_test.launch.py
+
+# Or manually start components:
+ros2 run trajectory_planner trajectory_planner_node
+ros2 run trajectory_planner accuracy_plotter
+ros2 run robot_controller robot_controller_node
+ros2 run tb3_simulation waypoint_publisher_node --ros-args -p waypoint_file:=curved_path.yaml
+```
+
+#### Output Analysis
+- **Real-time Plotting**: 4-panel analysis with trajectory comparison, error over time, velocity profiles, and error distribution
+- **Automatic Saving**: Publication-ready plots saved to `/tmp/trajectory_plots/`
+- **Metrics Export**: Detailed performance metrics saved as text files
+- **Configurable Parameters**: Update rate, storage limits, and save directories
+
+### Integration Benefits
+- **Controller Comparison**: Easily compare Pure Pursuit vs Stanley controller performance
+- **Parameter Optimization**: Quantitative feedback for tuning controller parameters
+- **Path Analysis**: Identify challenging path segments that require special attention
+- **System Validation**: Verify overall trajectory tracking system performance
+
+For detailed usage instructions, see `ACCURACY_PLOTTER_README.md`.
